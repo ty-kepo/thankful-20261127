@@ -17,6 +17,12 @@ const TEXT =
   "Sit with that. The rain keeps its own time. The tea is still warm. " +
   "Thank you for staying.";
 
+// The bounty requires 1-1000 Unicode code points, not only whitespace.
+const length = [...TEXT].length;
+if (length < 1 || length > 1000 || TEXT.trim().length === 0) {
+  throw new Error(`entry text must be 1-1000 characters, got ${length}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), TEXT, "utf8");
